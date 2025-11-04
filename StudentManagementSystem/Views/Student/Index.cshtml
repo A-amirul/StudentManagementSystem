@@ -1,0 +1,40 @@
+﻿@model IEnumerable<StudentManagementSystem.Models.Student>
+
+<h2>Students</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Add Student</a>
+</p>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Department</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @{
+            int serial = 1; 
+        }
+        @foreach (var student in Model)
+        {
+            <tr>
+                <td>@serial</td>
+                <td>@student.Name</td>
+                <td>@student.Email</td>
+                <td>@student.Department</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@student.Id" class="btn btn-warning">Edit</a>
+                    <form asp-action="Delete" asp-route-id="@student.Id" method="post" style="display:inline">
+                        <button type="submit" class="btn btn-danger">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            serial++;
+        }
+    </tbody>
+</table>
